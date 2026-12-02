@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QueuePulse — Real-Time Smart Queue & Wait-Time Predictor</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-view="kiosk">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">QP</div>
+      <div>
+        <div class="brand-name">QueuePulse</div>
+        <div class="brand-sub">Real-Time Smart Queue &amp; SLA Predictor</div>
+      </div>
+    </div>
+
+    <nav class="view-tabs" aria-label="Application Views">
+      <button class="tab-btn active" data-target="kiosk">Customer Kiosk</button>
+      <button class="tab-btn" data-target="display">Live TV Board</button>
+      <button class="tab-btn" data-target="staff">Staff Console</button>
+    </nav>
+
+    <div class="status-pill-group">
+      <button id="soundToggleBtn" class="chip-btn" title="Toggle audio chime">Sound: ON</button>
+      <div id="sseBadge" class="sse-badge connecting">
+        <span class="dot"></span>
+        <span id="sseText">Connecting...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: CUSTOMER KIOSK ==================== -->
+    <section id="view-kiosk" class="view active">
+      <div class="kiosk-grid">
+        <div class="card check-in-card">
+          <div class="card-header">
+            <span class="eyebrow">Self Check-In Kiosk</span>
+            <h1>Get Your Live Digital Ticket</h1>
+            <p>Instant position tracking and adaptive wait-time prediction synced across every screen.</p>
+          </div>
+
+          <form id="checkinForm" class="checkin-form">
+            <label class="field">
+              <span>Full Name *</span>
+              <input type="text" id="custName" placeholder="e.g., Alex Morgan" required maxlength="60" />
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Phone / SMS (Optional)</span>
+                <input type="tel" id="custPhone" placeholder="+1 555 0192" maxlength="25" />
+              </label>
+              <label class="field">
+                <span>Reason / Note</span>
+                <input type="text" id="custNotes" placeholder="e.g., Consultation, Pickup" maxlength="80" />
+              </label>
+            </div>
+
+            <div class="field">
+              <span>Select Service Priority</span>
+              <div class="category-grid" id="categoryGrid">
+                <label class="cat-option selected" data-cat="standard">
+                  <input type="radio" name="category" value="standard" checked />
+                  <strong>Standard</strong>
+                  <small>Regular consultation</small>
+                </label>
+                <label class="cat-option" data-cat="express">
+                  <input type="radio" name="category" value="express" />
+                  <strong>Express</strong>
+                  <small>Quick drop-off / pickup</small>
+                </label>
+                <label class="cat-option" data-cat="priority">
+                  <input type="radio" name="category" value="priority" />
+                  <strong>Priority</strong>
+                  <small>Senior / accessibility</small>
+                </label>
+                <label class="cat-option urgent-opt" data-cat="urgent">
+                  <input type="radio" name="category" value="urgent" />
+                  <strong>Urgent</strong>
+                  <small>Immediate attention</small>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">Issue Live Ticket</button>
+          </form>
+
+          <div class="quick-actions">
+            <span>Need sample traffic?</span>
+            <button id="seedBtnKiosk" class="btn btn-ghost btn-sm" type="button">Load Demo Queue</button>
+          </div>
+        </div>
+
+        <div class="kiosk-side">
+          <div class="card live-pulse-card">
+            <div class="pulse-metrics">
+              <div class="metric">
+                <span class="metric-label">Waiting</span>
+                <strong id="kioskWaitingCount">0</strong>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Open Counters</span>
+                <strong id="kioskOpenCounters">3</strong>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Avg Service</span>
+                <strong id="kioskAvgService">3m 00s</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="myTicketCard" class="card ticket-pass empty">
+            <div class="empty-pass">
+              <div class="pass-icon">🎫</div>
+              <h3>No Active Ticket</h3>
+              <p>Submit the check-in form to receive your real-time digital pass, live position, and ETA countdown.</p>
+            </div>
+          </div>
+
+          <div class="card mini-queue-card">
+            <div class="card-subhead">
+              <h3>Up Next in Queue</h3>
+              <span class="muted">Auto-sorted by priority &amp; SLA</span>
+            </div>
+            <div id="kioskUpNext" class="up-next-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: LIVE TV BOARD ==================== -->
+    <section id="view-display" class="view">
+      <div class="tv-board">
+        <div class="tv-banner" id="tvAnnouncement">
+          <span class="tv-pulse-dot"></span>
+          <span id="tvAnnouncementText">Waiting Room Live Display — Updates automatically in real time</span>
+        </div>
+
+        <div class="tv-main-grid">
+          <div class="tv-serving-section">
+            <div class="tv-section-title">NOW SERVING</div>
+            <div id="tvCountersGrid" class="tv-counters-grid"></div>
+          </div>
+
+          <div class="tv-waiting-section">
+            <div class="tv-section-title">
+              <span>NEXT IN LINE</span>
+              <span id="tvQueueTotal" class="tv-pill">0 Waiting</span>
+            </div>
+            <div id="tvWaitingList" class="tv-waiting-list"></div>
+          </div>
+        </div>
+
+        <div class="tv-footer">
+          <div>Estimated Service Time: <strong id="tvAvgWait">3m 00s</strong></div>
+          <div>Open Counters: <strong id="tvOpenCount">3</strong></div>
+          <div>Served Today: <strong id="tvCompletedCount">0</strong></div>
+          <div id="tvClock">--:--:--</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: STAFF CONSOLE ==================== -->
+    <section id="view-staff" class="view">
+      <div class="staff-header-row">
+        <div>
+          <h2>Staff Operations &amp; Dispatch Console</h2>
+          <p class="muted">Call next prioritized ticket, manage counter availability, and monitor SLA health.</p>
+        </div>
+        <div class="staff-toolbar">
+          <button id="seedBtnStaff" class="btn btn-secondary" type="button">+ Seed Demo Traffic</button>
+          <button id="resetBtnStaff" class="btn btn-danger-outline" type="button">Reset Queue</button>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="card kpi-card">
+          <span class="kpi-label">In Queue</span>
+          <strong id="kpiWaiting">0</strong>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Currently Serving</span>
+          <strong id="kpiServing">0</strong>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Completed</span>
+          <strong id="kpiCompleted">0</strong>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Avg Service Time</span>
+          <strong id="kpiAvgTime">3m 00s</strong>
+        </div>
+        <div class="card kpi-card alert-kpi" id="kpiSlaCard">
+          <span class="kpi-label">SLA Alerts (&ge;10m)</span>
+          <strong id="kpiSla">0</strong>
+        </div>
+      </div>
+
+      <div class="staff-counters-grid" id="staffCountersGrid"></div>
+
+      <div class="staff-bottom-grid">
+        <div class="card">
+          <div class="card-subhead">
+            <h3>Live Prioritized Queue</h3>
+            <span class="muted">Urgent &amp; SLA-boosted tickets automatically rise to the top</span>
+          </div>
+          <div class="table-wrap">
+            <table class="queue-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Ticket</th>
+                  <th>Customer</th>
+                  <th>Priority</th>
+                  <th>Waited</th>
+                  <th>Est. Wait</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="staffQueueBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="staff-analytics-col">
+          <div class="card">
+            <div class="card-subhead">
+              <h3>Service Duration Telemetry</h3>
+              <span class="muted">Last 10 completed tickets (seconds)</span>
+            </div>
+            <canvas id="telemetryChart" width="460" height="210"></canvas>
+          </div>
+
+          <div class="card">
+            <div class="card-subhead">
+              <h3>Recent Activity Log</h3>
+              <span class="muted">Latest completed &amp; skipped</span>
+            </div>
+            <div id="recentActivityList" class="recent-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

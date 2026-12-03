@@ -1,9 +1,18 @@
 # QueuePulse – Real-Time Smart Queue & SLA Predictor
 
 <p align="center">
-  **A Real-Time Queue Management System with Intelligent Wait-Time Prediction**
-  
+  <strong>A Real-Time Queue Management System with Intelligent Wait-Time Prediction</strong>
+  <br/>
   Reduce waiting uncertainty. Improve service efficiency. Deliver smarter customer experiences.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-orange" alt="Frontend">
+  <img src="https://img.shields.io/badge/Database-SQLite-blue?logo=sqlite&logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/Communication-SSE-green" alt="SSE">
+  <img src="https://img.shields.io/badge/Dependencies-Zero-brightgreen" alt="Zero Dependencies">
+  <img src="https://img.shields.io/badge/Status-Active-success" alt="Project Status">
 </p>
 
 ---
@@ -16,7 +25,7 @@ Traditional queue systems often leave customers waiting without knowing their po
 
 QueuePulse addresses these challenges through a centralized platform that synchronizes customer check-ins, live queue updates, counter operations, and service monitoring in real time.
 
-The application provides three dedicated interfaces — a Customer Kiosk, Live Display Board, and Staff Operations Console — all connected through a real-time event-driven backend.
+The application provides three dedicated interfaces — Customer Kiosk, Live Display Board, and Staff Operations Console — all connected through a real-time event-driven backend.
 
 ## 🎯 Problem Statement
 
@@ -106,41 +115,79 @@ Traditional queue management systems commonly face the following problems:
 
 ## 🏗️ System Architecture
 
-QueuePulse follows a lightweight client-server architecture with Server-Sent Events (SSE) for real-time communication.
+QueuePulse follows a lightweight client-server architecture powered by Python, SQLite, and Server-Sent Events (SSE).
 
-```text
-                    CUSTOMERS / STAFF
-                           |
-                           v
-                  FRONTEND INTERFACES
-                           |
-           +---------------+---------------+
-           |               |               |
-           v               v               v
-       CUSTOMER        LIVE DISPLAY      STAFF
-        KIOSK             BOARD         CONSOLE
-           |               |               |
-           +---------------+---------------+
-                           |
-                           v
-                    PYTHON BACKEND
-                           |
-             +-------------+-------------+
-             |             |             |
-             v             v             v
-        QUEUE ENGINE   SLA MONITORING   ETA ENGINE
-             |             |             |
-             +-------------+-------------+
-                           |
-                           v
-                       SQLITE DB
-                           |
-                           v
-                  SERVER-SENT EVENTS
-                           |
-                           v
-                 REAL-TIME CLIENT UPDATES
+The system consists of three independent frontend interfaces connected to a centralized backend. The backend manages queue operations, priority handling, wait-time estimation, and SLA monitoring.
+
+### Architecture Diagram
+
+```mermaid
+flowchart TB
+    U["Customers and Staff"]
+
+    subgraph FRONTEND["Frontend Interfaces"]
+        K["Customer Kiosk<br/>Self Check-In"]
+        D["Live Display<br/>Queue Announcements"]
+        S["Staff Console<br/>Counter Operations"]
+    end
+
+    subgraph BACKEND["Python Backend"]
+        API["HTTP Request Handler"]
+        QE["Queue Management Engine"]
+        ETA["Wait-Time Prediction Engine"]
+        SLA["SLA Monitoring Engine"]
+        SSE["Server-Sent Events<br/>Real-Time Updates"]
+    end
+
+    DB[("SQLite Database")]
+
+    U --> K
+    U --> S
+
+    K --> API
+    S --> API
+    D <-->|"Live Event Stream"| SSE
+
+    API --> QE
+    QE --> ETA
+    QE --> SLA
+
+    QE <--> DB
+    ETA --> DB
+    SLA --> DB
+
+    QE --> SSE
+    ETA --> SSE
+    SLA --> SSE
+
+    SSE --> K
+    SSE --> D
+    SSE --> S
 ```
+
+### Architecture Components
+
+| Component | Responsibility |
+|---|---|
+| Customer Kiosk | Customer check-in and ticket generation |
+| Live Display | Shows real-time queue and counter updates |
+| Staff Console | Manages ticket dispatch and counter operations |
+| Python Backend | Processes application requests and business logic |
+| Queue Engine | Handles ticket creation, priority, and queue operations |
+| ETA Engine | Estimates customer waiting times |
+| SLA Engine | Monitors waiting duration and escalation conditions |
+| SQLite | Stores persistent application data |
+| SSE | Delivers real-time updates to connected browser clients |
+
+### Real-Time Data Flow
+
+1. A customer checks in through the Customer Kiosk.
+2. The backend generates a digital ticket and stores queue information.
+3. The Queue Engine processes ticket priority and queue position.
+4. The ETA Engine calculates the estimated waiting time.
+5. The SLA Engine monitors waiting duration.
+6. SSE broadcasts relevant updates to connected interfaces.
+7. The Live Display and Staff Console update automatically.
 
 ## 🔄 Real-Time Communication
 
@@ -178,7 +225,7 @@ queuepulse-realtime-app/
 └── .gitignore             # Git ignored files
 ```
 
-*The structure above is a suggested documentation layout. Adjust it to match your actual repository folders and filenames.*
+*Note: Update this structure if your actual repository uses different folder or file names.*
 
 ## ⚙️ Installation and Setup
 
@@ -234,67 +281,8 @@ For the best demonstration:
 
 **No manual refresh is required for real-time updates.**
 
-## 💡 Real-World Applications
-
-QueuePulse can be adapted for several service environments:
-
-| Industry | Application |
-|---|---|
-| Healthcare | Patient registration and consultation queues |
-| Banking | Customer service counters |
-| Government Offices | Public service request management |
-| Educational Institutions | Campus help desks and administration |
-| Service Centers | Customer support and service allocation |
-
-## 🚀 Future Enhancements
-
-- [ ] SMS and WhatsApp ticket notifications.
-- [ ] QR-code-based customer check-in.
-- [ ] Advanced machine-learning-based wait-time prediction.
-- [ ] Historical queue performance analytics.
-- [ ] Admin dashboard with downloadable reports.
-- [ ] Cloud-based deployment.
-- [ ] Multi-branch queue management.
-- [ ] Customer feedback and service ratings.
-- [ ] Advanced SLA performance reports.
-
-## 🔐 Design Considerations
-
-- Lightweight backend architecture.
-- Persistent data storage using SQLite.
-- Real-time client synchronization.
-- Separate interfaces for customers and staff.
-- Priority-based queue handling.
-- Automated service monitoring.
-
-## 🎓 Project Information
-
-| Detail | Description |
-|---|---|
-| Project Name | QueuePulse |
-| Project Type | Real-Time Web Application |
-| Domain | Queue Management and Service Optimization |
-| Frontend | HTML, CSS, JavaScript |
-| Backend | Python |
-| Database | SQLite |
-| Communication | Server-Sent Events |
-| Architecture | Client-Server Architecture |
-| Dependencies | Python Standard Library |
-
-## 👩‍💻 Developer
-
-**Bhanusri Manukonda**
-
-Computer Science and Engineering Student | Aspiring Software Developer
-
-- GitHub: [bhanusri-manukonda](https://github.com/bhanusri-manukonda)
-
 ---
 
-## ⭐ Support
+## 🧪 Testing and Validation
 
-If you find QueuePulse useful or interesting, consider giving this repository a ⭐ on GitHub.
-
-Suggestions, feedback, and contributions are welcome.
-
-**QueuePulse – Making Every Wait Smarter.**
+QueuePulse can be evaluated

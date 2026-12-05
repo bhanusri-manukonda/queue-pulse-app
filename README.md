@@ -1,19 +1,38 @@
 # QueuePulse – Real-Time Smart Queue & SLA Predictor
 
-<p align="center">
-  <strong>A Real-Time Queue Management System with Intelligent Wait-Time Prediction</strong>
-  <br/>
-  Reduce waiting uncertainty. Improve service efficiency. Deliver smarter customer experiences.
-</p>
+\<p align="center">
+&#x20; \<strong>A Real-Time Queue Management System with Intelligent Wait-Time Prediction\</strong>
+&#x20; \<br/>
+&#x20; Reduce waiting uncertainty. Improve service efficiency. Deliver smarter customer experiences.
+\</p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-orange" alt="Frontend">
-  <img src="https://img.shields.io/badge/Database-SQLite-blue?logo=sqlite&logoColor=white" alt="SQLite">
-  <img src="https://img.shields.io/badge/Communication-SSE-green" alt="SSE">
-  <img src="https://img.shields.io/badge/Dependencies-Zero-brightgreen" alt="Zero Dependencies">
-  <img src="https://img.shields.io/badge/Status-Active-success" alt="Project Status">
-</p>
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python\&logoColor=white)" alt="Python">
+&#x20; \<img src="[https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-orange](https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-orange)" alt="Frontend">
+&#x20; \<img src="[https://img.shields.io/badge/Database-SQLite-blue?logo=sqlite&logoColor=white](https://img.shields.io/badge/Database-SQLite-blue?logo=sqlite\&logoColor=white)" alt="SQLite">
+&#x20; \<img src="[https://img.shields.io/badge/Communication-SSE-green](https://img.shields.io/badge/Communication-SSE-green)" alt="SSE">
+&#x20; \<img src="[https://img.shields.io/badge/Dependencies-Zero-brightgreen](https://img.shields.io/badge/Dependencies-Zero-brightgreen)" alt="Zero Dependencies">
+&#x20; \<img src="[https://img.shields.io/badge/Status-Active-success](https://img.shields.io/badge/Status-Active-success)" alt="Project Status">
+\</p>
+
+---
+
+## 📌 Table of Contents
+
+- [Overview](#-overview)
+- [Problem Statement](#-problem-statement)
+- [Project Objectives](#-project-objectives)
+- [Key Features](#-key-features)
+- [Technology Stack](#️-technology-stack)
+- [System Architecture](#️-system-architecture)
+- [Real-Time Communication](#-real-time-communication)
+- [Project Structure](#-project-structure)
+- [Installation and Setup](#️-installation-and-setup)
+- [Testing and Validation](#-testing-and-validation)
+- [Expected Outcomes](#-expected-outcomes)
+- [Future Enhancements](#-future-enhancements)
+- [Conclusion](#-conclusion)
+- [Project Information](#-project-information)
 
 ---
 
@@ -25,7 +44,7 @@ Traditional queue systems often leave customers waiting without knowing their po
 
 QueuePulse addresses these challenges through a centralized platform that synchronizes customer check-ins, live queue updates, counter operations, and service monitoring in real time.
 
-The application provides three dedicated interfaces — Customer Kiosk, Live Display Board, and Staff Operations Console — all connected through a real-time event-driven backend.
+The application provides three dedicated interfaces — **Customer Kiosk, Live Display Board, and Staff Operations Console** — all connected through a real-time event-driven backend.
 
 ## 🎯 Problem Statement
 
@@ -38,6 +57,20 @@ Traditional queue management systems commonly face the following problems:
 - Service delays and SLA violations can go unnoticed.
 
 **QueuePulse provides a centralized, real-time solution to improve queue transparency, operational control, and service delivery.**
+
+## 🎯 Project Objectives
+
+The primary objectives of QueuePulse are:
+
+- To simplify customer registration through a digital check-in system.
+- To provide real-time queue position and estimated waiting times.
+- To support priority-based customer handling.
+- To improve staff coordination across multiple service counters.
+- To identify delayed requests through SLA monitoring.
+- To provide a synchronized view of queue operations.
+- To reduce manual queue-management effort and improve customer experience.
+
+---
 
 ## ✨ Key Features
 
@@ -100,16 +133,16 @@ Traditional queue management systems commonly face the following problems:
 
 ## 🛠️ Technology Stack
 
-| Category | Technologies |
-|---|---|
-| Frontend | HTML5, CSS3, JavaScript |
-| Backend | Python 3 |
-| Database | SQLite |
+| Category                | Technologies             |
+| ----------------------- | ------------------------ |
+| Frontend                | HTML5, CSS3, JavaScript  |
+| Backend                 | Python 3                 |
+| Database                | SQLite                   |
 | Real-Time Communication | Server-Sent Events (SSE) |
-| Data Visualization | HTML5 Canvas |
-| Audio Notifications | Web Audio API |
-| HTTP Server | Python Standard Library |
-| Development Tools | VS Code, Git, GitHub |
+| Data Visualization      | HTML5 Canvas             |
+| Audio Notifications     | Web Audio API            |
+| HTTP Server             | Python Standard Library  |
+| Development Tools       | VS Code, Git, GitHub     |
 
 **Zero external dependencies:** The application uses Python's standard library and SQLite, without requiring external Python packages or frontend frameworks.
 
@@ -167,17 +200,17 @@ flowchart TB
 
 ### Architecture Components
 
-| Component | Responsibility |
-|---|---|
-| Customer Kiosk | Customer check-in and ticket generation |
-| Live Display | Shows real-time queue and counter updates |
-| Staff Console | Manages ticket dispatch and counter operations |
-| Python Backend | Processes application requests and business logic |
-| Queue Engine | Handles ticket creation, priority, and queue operations |
-| ETA Engine | Estimates customer waiting times |
-| SLA Engine | Monitors waiting duration and escalation conditions |
-| SQLite | Stores persistent application data |
-| SSE | Delivers real-time updates to connected browser clients |
+| Component      | Responsibility                                          |
+| -------------- | ------------------------------------------------------- |
+| Customer Kiosk | Customer check-in and ticket generation                 |
+| Live Display   | Shows real-time queue and counter updates               |
+| Staff Console  | Manages ticket dispatch and counter operations          |
+| Python Backend | Processes application requests and business logic       |
+| Queue Engine   | Handles ticket creation, priority, and queue operations |
+| ETA Engine     | Estimates customer waiting times                        |
+| SLA Engine     | Monitors waiting duration and escalation conditions     |
+| SQLite         | Stores persistent application data                      |
+| SSE            | Delivers real-time updates to connected browser clients |
 
 ### Real-Time Data Flow
 
@@ -227,6 +260,8 @@ queuepulse-realtime-app/
 
 *Note: Update this structure if your actual repository uses different folder or file names.*
 
+---
+
 ## ⚙️ Installation and Setup
 
 QueuePulse is designed for simple local execution without installing external dependencies.
@@ -261,11 +296,11 @@ The application server will start locally on port `8000`.
 
 Open the following URLs in your browser:
 
-| Interface | URL | Purpose |
-|---|---|---|
-| Customer Kiosk | http://127.0.0.1:8000/#kiosk | Customer check-in and ticket generation |
-| Live Display | http://127.0.0.1:8000/#display | Real-time waiting-room display |
-| Staff Console | http://127.0.0.1:8000/#staff | Staff queue and counter management |
+| Interface      | URL                                                              | Purpose                                 |
+| -------------- | ---------------------------------------------------------------- | --------------------------------------- |
+| Customer Kiosk | [http://127.0.0.1:8000/#kiosk](http://127.0.0.1:8000/#kiosk)     | Customer check-in and ticket generation |
+| Live Display   | [http://127.0.0.1:8000/#display](http://127.0.0.1:8000/#display) | Real-time waiting-room display          |
+| Staff Console  | [http://127.0.0.1:8000/#staff](http://127.0.0.1:8000/#staff)     | Staff queue and counter management      |
 
 ### Step 5: Test Real-Time Synchronization
 
@@ -285,4 +320,114 @@ For the best demonstration:
 
 ## 🧪 Testing and Validation
 
-QueuePulse can be evaluated
+QueuePulse can be evaluated through functional testing, real-time synchronization testing, and operational workflow validation.
+
+### Testing Scenarios
+
+| Test Case             | Action                                         | Expected Result                           |
+| --------------------- | ---------------------------------------------- | ----------------------------------------- |
+| Customer Registration | Register a new customer                        | A unique digital ticket is generated      |
+| Priority Selection    | Select a priority category                     | Ticket is assigned the selected priority  |
+| Queue Position        | Generate multiple tickets                      | Queue positions are updated               |
+| Wait-Time Estimation  | Add customers to the queue                     | Estimated waiting time is displayed       |
+| Live Synchronization  | Open multiple interfaces                       | Updates appear without manual refresh     |
+| Call Next             | Staff selects Call Next                        | Next eligible customer is called          |
+| Complete Ticket       | Staff completes a service request              | Ticket status changes to completed        |
+| No-Show Handling      | Staff marks a ticket as No-Show                | Ticket is updated accordingly             |
+| Counter Management    | Pause or resume a counter                      | Counter status is reflected in the system |
+| SLA Monitoring        | Keep a ticket waiting for 10 minutes or longer | SLA escalation alert is triggered         |
+
+### Validation Checklist
+
+- [ ] Customer registration works correctly.
+- [ ] Digital tickets are generated successfully.
+- [ ] Priority-based queue processing works.
+- [ ] Estimated waiting time is displayed.
+- [ ] Live Display receives queue updates.
+- [ ] Staff can call and complete tickets.
+- [ ] No-Show and Recall operations work.
+- [ ] Counter pause and resume operations work.
+- [ ] SLA alerts are displayed when applicable.
+- [ ] Data is stored and retrieved using SQLite.
+
+*Testing results should be marked complete only after each scenario has been executed successfully.*
+
+## 📊 Expected Outcomes
+
+QueuePulse aims to deliver the following improvements:
+
+- **Improved Transparency:** Customers can understand their queue position and estimated waiting time.
+- **Better Service Coordination:** Staff can manage multiple counters through one centralized interface.
+- **Faster Issue Identification:** SLA monitoring highlights delayed requests.
+- **Real-Time Visibility:** Queue changes are reflected across connected interfaces.
+- **Reduced Manual Work:** Digital ticketing simplifies customer registration and queue operations.
+- **Better Customer Experience:** Clearer communication helps reduce uncertainty during waiting periods.
+
+## 🚀 Future Enhancements
+
+QueuePulse can be extended with additional capabilities to make it more intelligent, scalable, and suitable for real-world deployment.
+
+Potential future improvements include:
+
+- Machine learning-based wait-time prediction using historical queue data.
+- Advanced analytics and service-performance reports.
+- SMS and email notifications for customers.
+- QR-code-based ticket verification.
+- Role-based authentication for staff and administrators.
+- Cloud database integration for multi-location deployments.
+- Mobile-friendly customer check-in.
+- Advanced priority and counter-allocation strategies.
+
+These are proposed enhancements and are not claimed as existing features.
+
+---
+
+## 🏁 Conclusion
+
+**QueuePulse – Real-Time Smart Queue & SLA Predictor** demonstrates how a simple digital platform can improve traditional queue-management processes through real-time communication, intelligent queue handling, and service monitoring.
+
+By combining a self-service Customer Kiosk, a synchronized Live Display, and a Staff Operations Console, the system provides a centralized approach to managing customer flow.
+
+The integration of Python, SQLite, JavaScript, and Server-Sent Events demonstrates the practical application of full-stack development concepts, database management, event-driven communication, and real-time user-interface updates.
+
+More than a basic ticket-generation application, QueuePulse represents an approach toward making everyday service experiences more transparent, organized, and efficient.
+
+**Less waiting uncertainty. Smarter queue management. Better service experiences.**
+
+---
+
+## 👩‍💻 Project Information
+
+| Detail               | Information                                                     |
+| -------------------- | --------------------------------------------------------------- |
+| Project Name         | QueuePulse – Real-Time Smart Queue & SLA Predictor              |
+| Project Category     | Full Stack Web Development                                      |
+| Frontend             | HTML, CSS, JavaScript                                           |
+| Backend              | Python                                                          |
+| Database             | SQLite                                                          |
+| Real-Time Technology | Server-Sent Events (SSE)                                        |
+| Development Tools    | VS Code, Git, GitHub                                            |
+| Developer            | **Bhanusri Manukonda**                                          |
+| GitHub               | [View My GitHub Profile](https://github.com/bhanusri-manukonda) |
+
+### About the Developer
+
+I am a Computer Science and Engineering student passionate about software development, full-stack technologies, and building practical solutions to real-world problems.
+
+Through QueuePulse, I explored how frontend development, Python backend programming, database integration, and real-time communication can work together to create a useful web application.
+
+This project represents my continuous learning, technical growth, and interest in developing software that solves practical challenges.
+
+\<p align="center">
+&#x20; \<strong>Designed and Developed with 💙 by Bhanusri Manukonda\</strong>
+&#x20; \<br/>
+&#x20; \<em>Building practical solutions through code, creativity, and continuous learning.\</em>
+\</p>
+
+---
+
+\<p align="center">
+&#x20; ⭐ If you find this project interesting, consider giving the repository a star!
+&#x20; \<br/>
+&#x20; Thank you for visiting QueuePulse!
+\</p>
